@@ -17,7 +17,7 @@ def create_point_cloud(file_path):
     #txt deki düzensiz boşluklar dikkate alınarak veriyi pandas ile ram'e alıyouruz."
 
 
-    df=pd.read_csv('Mymatrix1.txt',sep=r'\s+',header=None,names=['x','y','z','r','g','b'])
+    df=pd.read_csv(file_path,sep=r'\s+',header=None,names=['x','y','z','r','g','b'])
 
     # 2.Kordinatları ve renkleri numpy arrayıne çeviriyoruz 
     # Renkleri 255'e bölerek 0.0 - 1.0 arasında normalize ediyoruz.
@@ -40,16 +40,25 @@ dosya_listesi = ['Mymatrix1.txt','Mymatrix2.txt','Mymatrix3.txt']
 
 tum_nokta_bulutları = []
 
-for i in dosya_listesi:
-        bulut_nesnesi = create_point_cloud(i)
-        tum_nokta_bulutları.append(bulut_nesnesi)
+kaydirma_miktarı = 1500
+
+print("öteleme testi başlıyor")
+
+
+for i, dosya in enumerate(dosya_listesi):
+    bulut_nesnesi = create_point_cloud(dosya)
+    
+    # Nesneyi kendi indeksine karşılık gelen test rengine boyuyoruz
+    x_offset = i * kaydirma_miktarı
+    bulut_nesnesi.translate([x_offset,0,0])
+    tum_nokta_bulutları.append(bulut_nesnesi)
 print(f"\n[BAŞARILI] Toplam {len(tum_nokta_bulutları)} dosya belleğe yüklendi.")
 
 
 
 #5 Nokta bulutunu ekranda interaktif bir pencere açıyoruz.
 print("3D görselleştirme penceresi açılıyor...")
-o3d.visualization.draw_geometries(tum_nokta_bulutları,window_name=" -3D Nokta Bulutu",width=1024,height=768)
+o3d.visualization.draw_geometries(tum_nokta_bulutları,window_name=" -3D Nokta Bulutu",width=2048,height=1536)
 
 
 
