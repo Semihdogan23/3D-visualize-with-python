@@ -1,3 +1,8 @@
+import os
+os.environ["XDG_SESSION_TYPE"] = "x11"
+os.environ["GDK_BACKEND"] = "x11"
+
+
 import pandas as pd 
 import numpy as np
 import open3d as o3d
@@ -29,6 +34,9 @@ nokta_bulutu.colors = o3d.utility.Vector3dVector(renkler)
 
 print("Open3D nokta bulutu nesnesi başarıyla oluşturuldu.!")
 
+#5 Nokta bulutunu ekranda interaktif bir pencere açıyoruz.
+print("3D görselleştirme penceresi açılıyor...")
+o3d.visualization.draw_geometries([nokta_bulutu],window_name="Mymatrix1 -3D Nokta Bulutu",width=1024,height=768)
 
 
 
