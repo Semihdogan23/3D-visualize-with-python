@@ -2,4 +2,4 @@
 venv/
 ENV/
 *.pyc
-*.txt
+
